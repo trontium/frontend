@@ -10,13 +10,21 @@
 <body>
   <header>
     <div class="header-left">
-      <h1>LabMind - 智能实验控制台</h1>
-      <p class="sub">图形化界面用于与 AI Agent 对话并执行实验（原型）</p>
+      <div class="brand-row">
+        <span class="brand-badge">LabMind</span>
+        <span class="brand-tag">AI + 材料力学实验</span>
+      </div>
+      <h1>智能实验控制台</h1>
+      <p class="sub">以自然语言驱动实验流程，实时查看日志、参数与结果</p>
     </div>
     <div class="header-right">
-      <button id="historyDrawerBtn">相似工作流</button>
-      <button id="resultsToggle">结果</button>
-      <button id="stopBtn" class="danger">紧急停止 (模拟)</button>
+      <div id="statusChip" class="status-chip idle" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">状态：空闲</span>
+      </div>
+      <button id="historyDrawerBtn" class="btn-secondary">相似工作流</button>
+      <button id="resultsToggle" class="btn-secondary">结果面板</button>
+      <button id="stopBtn" class="danger">紧急停止（模拟）</button>
     </div>
   </header>
 
@@ -36,6 +44,7 @@
     <section class="center">
       <div class="card expanded-card">
         <h2>实验指令</h2>
+        <p class="helper-text">建议包含：测试类型、试样尺寸、速度与限制条件；系统将自动补全默认参数。</p>
         <textarea id="prompt" placeholder="你可以用自然语言在这里向我提问，例如：用默认参数做一次拉伸测试，横截面积 50 mm²，标距 50 mm。（其它内容不变）" rows="8"></textarea>
         <button id="runBtn">运行智能体</button>
       </div>
@@ -53,6 +62,14 @@
           <label>最大力 max_force<input id="max_force" type="number" step="1" /></label>
         </div>
         <small class="panel-hint">若留空，系统将尝试使用历史推荐值并标注为默认。</small>
+        <div class="tips-box">
+          <b>填写建议</b>
+          <ul>
+            <li>先输入试样几何参数，再设置速度与上限</li>
+            <li>未知值可留空，由推荐系统补齐</li>
+            <li>实验中可随时触发“紧急停止”</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -75,15 +92,16 @@
         <h2>历史推荐（相似工作流）</h2>
         <p class="drawer-sub">你可以在这里查看历史推荐</p>
       </div>
-      <button id="closeHistoryDrawer" class="close-btn">✕</button>
+      <div>
+        <button id="clearHistoryBtn" class="clear-btn">清除历史</button>
+        <button id="closeHistoryDrawer" class="close-btn">✕</button>
+      </div>
     </div>
     <div class="drawer-content">
       <div id="historyList">暂无历史记录（请先运行实验）</div>
     </div>
   </div>
 
-  <footer>
-    <small>前端原型 - 需要后端 API 支持：/api/agent/run, /api/agent/status, /api/agent/history</small>
-  </footer>
+  
 </body>
 </html>
